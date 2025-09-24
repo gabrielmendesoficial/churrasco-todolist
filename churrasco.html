@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Churrasco</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #d2691e;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-right: 15px;
+            border-radius: 5px;
+        }
+        .item-details {
+            flex-grow: 1;
+        }
+        .item-details h3 {
+            margin: 0 0 5px 0;
+            color: #8b4513;
+        }
+        .item-details p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .quantity-input {
+            width: 60px;
+            padding: 5px;
+            margin-left: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .price-input {
+            width: 60px;
+            padding: 5px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .total {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #d2691e;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #d2691e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #a0522d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Compras para Churrasco</h1>
+        <p>Selecione os itens e insira as quantidades desejadas:</p>
+        
+        <h2 style="color: #d2691e; border-bottom: 2px solid #d2691e; padding-bottom: 5px;">Carnes</h2>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Picanha" alt="Picanha">
+            <div class="item-details">
+                <h3>Picanha</h3>
+                <p>A clássica, a rainha do churrasco</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="picanha">Qtd:</label>
+                <input type="number" class="quantity-input" id="picanha" min="0" placeholder="0">
+                <label for="picanha_price">Preço:</label>
+                <input type="number" class="price-input" id="picanha_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Fraldinha" alt="Fraldinha">
+            <div class="item-details">
+                <h3>Fraldinha</h3>
+                <p>Versátil e suculenta, vai muito bem</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="fraldinha">Qtd:</label>
+                <input type="number" class="quantity-input" id="fraldinha" min="0" placeholder="0">
+                <label for="fraldinha_price">Preço:</label>
+                <input type="number" class="price-input" id="fraldinha_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Maminha" alt="Maminha">
+            <div class="item-details">
+                <h3>Maminha na Manteiga</h3>
+                <p>Qualidade máxima!</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="maminha">Qtd:</label>
+                <input type="number" class="quantity-input" id="maminha" min="0" placeholder="0">
+                <label for="maminha_price">Preço:</label>
+                <input type="number" class="price-input" id="maminha_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Bife+Ancho" alt="Bife Ancho">
+            <div class="item-details">
+                <h3>Bife Ancho</h3>
+                <p>Corte de altíssima qualidade, suculento e com uma crosta perfeita</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="bife_ancho">Qtd:</label>
+                <input type="number" class="quantity-input" id="bife_ancho" min="0" placeholder="0">
+                <label for="bife_ancho_price">Preço:</label>
+                <input type="number" class="price-input" id="bife_ancho_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Linguiça+Toscana" alt="Linguiça Toscana">
+            <div class="item-details">
+                <h3>Linguiça Toscana</h3>
+                <p>De boa qualidade, bem temperada, um must-have</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="linguica_toscana">Qtd:</label>
+                <input type="number" class="quantity-input" id="linguica_toscana" min="0" placeholder="0">
+                <label for="linguica_toscana_price">Preço:</label>
+                <input type="number" class="price-input" id="linguica_toscana_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Frango+Marinado" alt="Frango Marinado">
+            <div class="item-details">
+                <h3>Frango Marinado</h3>
+                <p>Deixa marinando por umas horas com limão, alho e especiarias</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="frango_marinado">Qtd:</label>
+                <input type="number" class="quantity-input" id="frango_marinado" min="0" placeholder="0">
+                <label for="frango_marinado_price">Preço:</label>
+                <input type="number" class="price-input" id="frango_marinado_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Frango+Apimentado" alt="Frango Apimentado">
+            <div class="item-details">
+                <h3>Frango LEVEMENTE APIMENTADO!!</h3>
+                <p>Com um toque de pimenta</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="frango_apimentado">Qtd:</label>
+                <input type="number" class="quantity-input" id="frango_apimentado" min="0" placeholder="0">
+                <label for="frango_apimentado_price">Preço:</label>
+                <input type="number" class="price-input" id="frango_apimentado_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <h2 style="color: #d2691e; border-bottom: 2px solid #d2691e; padding-bottom: 5px;">Acompanhamentos</h2>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Kibe+Swift" alt="Kibe Swift">
+            <div class="item-details">
+                <h3>Kibe Swift Recheado com Molho</h3>
+                <p>Que vão deixar a galera no céu!</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="kibe_swift">Qtd:</label>
+                <input type="number" class="quantity-input" id="kibe_swift" min="0" placeholder="0">
+                <label for="kibe_swift_price">Preço:</label>
+                <input type="number" class="price-input" id="kibe_swift_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Farofa+Apimentada" alt="Farofa Apimentada">
+            <div class="item-details">
+                <h3>Farofa Apimentada da Swift</h3>
+                <p>Deliciosa e apimentada</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="farofa_apimentada">Qtd:</label>
+                <input type="number" class="quantity-input" id="farofa_apimentada" min="0" placeholder="0">
+                <label for="farofa_apimentada_price">Preço:</label>
+                <input type="number" class="price-input" id="farofa_apimentada_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Vinagrete" alt="Vinagrete">
+            <div class="item-details">
+                <h3>Vinagrete</h3>
+                <p>Salada fresca e refrescante</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="vinagrete">Qtd:</label>
+                <input type="number" class="quantity-input" id="vinagrete" min="0" placeholder="0">
+                <label for="vinagrete_price">Preço:</label>
+                <input type="number" class="price-input" id="vinagrete_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Salada+de+Repolho" alt="Salada de Repolho">
+            <div class="item-details">
+                <h3>Salada de Repolho</h3>
+                <p>Crocante e leve</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="salada_repolho">Qtd:</label>
+                <input type="number" class="quantity-input" id="salada_repolho" min="0" placeholder="0">
+                <label for="salada_repolho_price">Preço:</label>
+                <input type="number" class="price-input" id="salada_repolho_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Queijo+Coalho" alt="Queijo Coalho">
+            <div class="item-details">
+                <h3>Queijo Coalho com Mel e Pimenta</h3>
+                <p>O famoso "abacaxi da churrasqueira"</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="queijo_coalho">Qtd:</label>
+                <input type="number" class="quantity-input" id="queijo_coalho" min="0" placeholder="0">
+                <label for="queijo_coalho_price">Preço:</label>
+                <input type="number" class="price-input" id="queijo_coalho_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Pão+de+Alho" alt="Pão de Alho">
+            <div class="item-details">
+                <h3>Pão de Alho</h3>
+                <p>Vamos caprichar na manteiga, com queijo e um toque de ervas</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="pao_alho">Qtd:</label>
+                <input type="number" class="quantity-input" id="pao_alho" min="0" placeholder="0">
+                <label for="pao_alho_price">Preço:</label>
+                <input type="number" class="price-input" id="pao_alho_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <h2 style="color: #d2691e; border-bottom: 2px solid #d2691e; padding-bottom: 5px;">Molhos e Temperos</h2>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Molho+de+Alho" alt="Molho de Alho">
+            <div class="item-details">
+                <h3>Molho de Alho</h3>
+                <p>Super cremoso, perfeito pra acompanhar as carnes</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="molho_alho">Qtd:</label>
+                <input type="number" class="quantity-input" id="molho_alho" min="0" placeholder="0">
+                <label for="molho_alho_price">Preço:</label>
+                <input type="number" class="price-input" id="molho_alho_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Chimichurri" alt="Chimichurri">
+            <div class="item-details">
+                <h3>Chimichurri</h3>
+                <p>Não pode faltar pra temperar aquela carne argentina</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="chimichurri">Qtd:</label>
+                <input type="number" class="quantity-input" id="chimichurri" min="0" placeholder="0">
+                <label for="chimichurri_price">Preço:</label>
+                <input type="number" class="price-input" id="chimichurri_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Molho+Barbecue" alt="Molho Barbecue">
+            <div class="item-details">
+                <h3>Molho Barbecue</h3>
+                <p>Pra quem curte uma pegada mais adocicada</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="molho_barbecue">Qtd:</label>
+                <input type="number" class="quantity-input" id="molho_barbecue" min="0" placeholder="0">
+                <label for="molho_barbecue_price">Preço:</label>
+                <input type="number" class="price-input" id="molho_barbecue_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Pimenta+Biquinho" alt="Pimenta Biquinho">
+            <div class="item-details">
+                <h3>Pimenta Biquinho</h3>
+                <p>Pra dar aquele toque suave e charmoso</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="pimenta_biquinho">Qtd:</label>
+                <input type="number" class="quantity-input" id="pimenta_biquinho" min="0" placeholder="0">
+                <label for="pimenta_biquinho_price">Preço:</label>
+                <input type="number" class="price-input" id="pimenta_biquinho_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <h2 style="color: #d2691e; border-bottom: 2px solid #d2691e; padding-bottom: 5px;">Bebidas</h2>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Cerveja+Artesanal" alt="Cerveja Artesanal">
+            <div class="item-details">
+                <h3>Cerveja Artesanal Gelada</h3>
+                <p>Só o melhor!</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="cerveja_artesanal">Qtd:</label>
+                <input type="number" class="quantity-input" id="cerveja_artesanal" min="0" placeholder="0">
+                <label for="cerveja_artesanal_price">Preço:</label>
+                <input type="number" class="price-input" id="cerveja_artesanal_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Caipirinha" alt="Caipirinha">
+            <div class="item-details">
+                <h3>Caipirinha de Limão e de Cachaça Premium</h3>
+                <p>Refrescante e tradicional</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="caipirinha">Qtd:</label>
+                <input type="number" class="quantity-input" id="caipirinha" min="0" placeholder="0">
+                <label for="caipirinha_price">Preço:</label>
+                <input type="number" class="price-input" id="caipirinha_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Água+de+Coco" alt="Água de Coco">
+            <div class="item-details">
+                <h3>Água de Coco</h3>
+                <p>Pra dar aquele alívio entre uma carne e outra</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="agua_coco">Qtd:</label>
+                <input type="number" class="quantity-input" id="agua_coco" min="0" placeholder="0">
+                <label for="agua_coco_price">Preço:</label>
+                <input type="number" class="price-input" id="agua_coco_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <div class="item">
+            <img src="https://via.placeholder.com/80x80?text=Coca+e+Guarana" alt="Coca e Guarana">
+            <div class="item-details">
+                <h3>Coca da Boa & Guarana</h3>
+                <p>Bebidas clássicas para acompanhar</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <label for="coca_guarana">Qtd:</label>
+                <input type="number" class="quantity-input" id="coca_guarana" min="0" placeholder="0">
+                <label for="coca_guarana_price">Preço:</label>
+                <input type="number" class="price-input" id="coca_guarana_price" min="0" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+        
+        <button onclick="calcularTotal()">Calcular Lista</button>
+        
+        <div class="total" id="total">Total de itens: 0</div>
+    </div>
+
+    <script>
+        function calcularTotal() {
+            const items = [
+                { qty: 'picanha', price: 'picanha_price' },
+                { qty: 'fraldinha', price: 'fraldinha_price' },
+                { qty: 'maminha', price: 'maminha_price' },
+                { qty: 'bife_ancho', price: 'bife_ancho_price' },
+                { qty: 'linguica_toscana', price: 'linguica_toscana_price' },
+                { qty: 'frango_marinado', price: 'frango_marinado_price' },
+                { qty: 'frango_apimentado', price: 'frango_apimentado_price' },
+                { qty: 'kibe_swift', price: 'kibe_swift_price' },
+                { qty: 'farofa_apimentada', price: 'farofa_apimentada_price' },
+                { qty: 'vinagrete', price: 'vinagrete_price' },
+                { qty: 'salada_repolho', price: 'salada_repolho_price' },
+                { qty: 'queijo_coalho', price: 'queijo_coalho_price' },
+                { qty: 'pao_alho', price: 'pao_alho_price' },
+                { qty: 'molho_alho', price: 'molho_alho_price' },
+                { qty: 'chimichurri', price: 'chimichurri_price' },
+                { qty: 'molho_barbecue', price: 'molho_barbecue_price' },
+                { qty: 'pimenta_biquinho', price: 'pimenta_biquinho_price' },
+                { qty: 'cerveja_artesanal', price: 'cerveja_artesanal_price' },
+                { qty: 'caipirinha', price: 'caipirinha_price' },
+                { qty: 'agua_coco', price: 'agua_coco_price' },
+                { qty: 'coca_guarana', price: 'coca_guarana_price' }
+            ];
+            
+            let totalItems = 0;
+            let totalCost = 0;
+            
+            items.forEach(item => {
+                const qty = parseInt(document.getElementById(item.qty).value) || 0;
+                const price = parseFloat(document.getElementById(item.price).value) || 0;
+                totalItems += qty;
+                totalCost += qty * price;
+            });
+            
+            document.getElementById('total').innerHTML = `Total de itens: ${totalItems}<br>Total de custo: R$ ${totalCost.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
